@@ -16,6 +16,17 @@ const prisma = new PrismaClient({
 });
 
 async function main() {
+  // Seed berisi akun dengan password lemah dan terpublikasi di repo.
+  // Hanya untuk development. Untuk produksi buat akun HR dengan:
+  //   node scripts/hr-admin.mjs buat --nama "..." --email ... --nik ...
+  if (process.env.ALLOW_DEV_SEED !== "true") {
+    throw new Error(
+      "Seed hanya untuk development dan membuat akun dengan password lemah. " +
+        "Jika yakin ini database development, jalankan dengan ALLOW_DEV_SEED=true " +
+        '(PowerShell: $env:ALLOW_DEV_SEED="true"; npm run seed).'
+    );
+  }
+
   const passwordKandidat = await bcrypt.hash("kandidat123", 10);
   const passwordHR = await bcrypt.hash("hr123456", 10);
 

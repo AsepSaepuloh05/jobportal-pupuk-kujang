@@ -165,12 +165,29 @@ EMAIL_FROM="SIO Karir <onboarding@resend.dev>"
    npx prisma generate
    ```
 
-2. **Jalankan Seeder Database (Opsional untuk data akun uji coba)**:
+2. **Jalankan Seeder Database (opsional, KHUSUS development)**:
+
+   Seeder membuat akun uji coba dengan password lemah, sehingga diberi pengaman dan
+   **tidak boleh dijalankan di produksi**. Aktifkan dengan variabel `ALLOW_DEV_SEED`:
    ```bash
-   npm run seed
-   # atau
-   npx prisma db seed
+   # Linux / macOS
+   ALLOW_DEV_SEED=true npm run seed
+
+   # Windows PowerShell
+   $env:ALLOW_DEV_SEED="true"; npm run seed
    ```
+
+3. **Membuat akun HR (produksi)**:
+
+   Aplikasi tidak punya halaman pembuatan akun HR. Gunakan skrip berikut (password diketik
+   langsung di terminal, tidak disimpan di file maupun riwayat):
+   ```bash
+   npm run hr -- daftar
+   npm run hr -- buat --nama "Nama HR" --email hr@contoh.com --nik 3200000000000001
+   npm run hr -- ganti-email --email lama@contoh.com --ke baru@contoh.com
+   npm run hr -- reset-password --email hr@contoh.com
+   ```
+   Skrip membaca `DATABASE_URL` dari environment atau file `.env` di folder aktif.
 
 ### Menjalankan Server Lokal
 
@@ -184,14 +201,17 @@ Buka peramban (*browser*) dan akses aplikasi pada tautan:
 
 ---
 
-## 🔑 Akun Uji Coba Default (Seeder)
+## 🔑 Akun Uji Coba (Seeder, khusus development)
 
-Jika Anda telah menjalankan `seed.ts`, akun default berikut dapat digunakan untuk pengujian:
+Akun uji coba dibuat oleh `prisma/seed.ts` (lihat file tersebut untuk email dan password
+awalnya) dan **hanya untuk database development**. Jangan pernah menjalankan seeder di
+produksi. Untuk produksi, buat akun HR dengan `npm run hr -- buat ...` (lihat bagian
+*Migrasi & Seed Database*).
 
-| Peran (Role) | NIK | Email | Password | Hak Akses |
-| :--- | :--- | :--- | :--- | :--- |
-| **HR / Recruiter** | `3200000000000001` | `hr@gmail.com` | `hr123456` | Dashboard HR, Kelola Lowongan, Seleksi & Email |
-| **Kandidat** | `1234567890123456` | `kandidat@gmail.com` | `kandidat123` | Portal Kandidat, Isi Profil & Dokumen, Melamar Pekerjaan |
+| Peran (Role) | Hak Akses |
+| :--- | :--- |
+| **HR / Recruiter** | Dashboard HR, Kelola Lowongan, Seleksi & Email |
+| **Kandidat** | Portal Kandidat, Isi Profil & Dokumen, Melamar Pekerjaan |
 
 ---
 
