@@ -86,55 +86,20 @@ export async function POST(request: Request) {
     }
 
     // ==========================================
-    // CARI SEMUA USER DENGAN EMAIL YANG SAMA
+    // CARI USER BERDASARKAN EMAIL UNIK
     // ==========================================
 
-    const users = await prisma.user.findMany({
+    const user = await prisma.user.findUnique({
       where: {
         email,
-      },
-      orderBy: {
-        id: "asc",
       },
     });
 
     // ==========================================
-    // USER TIDAK DITEMUKAN
+    // USER TIDAK DITEMUKAN ATAU PASSWORD SALAH
     // ==========================================
 
-    if (users.length === 0) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Email atau password salah",
-        },
-        { status: 401 }
-      );
-    }
-
-    // ==========================================
-    // CARI AKUN YANG PASSWORD-NYA COCOK
-    // ==========================================
-
-    let user = null;
-
-    for (const candidate of users) {
-      const passwordMatch = await bcrypt.compare(
-        password,
-        candidate.password
-      );
-
-      if (passwordMatch) {
-        user = candidate;
-        break;
-      }
-    }
-
-    // ==========================================
-    // PASSWORD TIDAK COCOK DENGAN AKUN MANAPUN
-    // ==========================================
-
-    if (!user) {
+    if (!user || !(await bcrypt.compare(password, user.password))) {
       return NextResponse.json(
         {
           success: false,

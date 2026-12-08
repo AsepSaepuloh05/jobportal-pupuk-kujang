@@ -56,11 +56,18 @@ export async function PUT(
     const { id } = await params;
     const body = await request.json();
     const nama = body.name?.trim() || body.nama?.trim();
-    const email = body.email?.trim();
+    const email = body.email?.trim().toLowerCase();
 
     if (!nama || !email) {
       return NextResponse.json(
         { message: "Nama dan email wajib diisi" },
+        { status: 400 }
+      );
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return NextResponse.json(
+        { message: "Format email tidak valid" },
         { status: 400 }
       );
     }
@@ -75,7 +82,19 @@ export async function PUT(
     });
 
     return NextResponse.json(user);
-  } catch (error) {
+  } catch (error: unknown) {
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "code" in error &&
+      (error as { code?: string }).code === "P2002"
+    ) {
+      return NextResponse.json(
+        { message: "Email sudah digunakan oleh akun lain" },
+        { status: 409 }
+      );
+    }
+
     console.error("PUT USER ERROR:", error);
     return NextResponse.json(
       { message: "Gagal mengubah user" },

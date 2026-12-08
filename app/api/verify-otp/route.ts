@@ -153,16 +153,33 @@ export async function POST(request: Request) {
     }
 
     // ==========================================
-    // CEK NIK
-    // EMAIL TIDAK DICEK KARENA SEMENTARA
-    // DIPERBOLEHKAN DUPLIKAT
+    // CEK EMAIL & NIK
     // ==========================================
 
-    const existingNik = await prisma.user.findUnique({
-      where: {
-        nik: verification.nik,
-      },
-    });
+    const [existingEmail, existingNik] = await Promise.all([
+      prisma.user.findUnique({
+        where: {
+          email: verification.email,
+        },
+        select: { id: true },
+      }),
+      prisma.user.findUnique({
+        where: {
+          nik: verification.nik,
+        },
+        select: { id: true },
+      }),
+    ]);
+
+    if (existingEmail) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Email sudah terdaftar",
+        },
+        { status: 409 }
+      );
+    }
 
     if (existingNik) {
       return NextResponse.json(

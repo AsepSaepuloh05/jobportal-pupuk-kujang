@@ -62,6 +62,15 @@ export async function POST(request: Request) {
       );
     }
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return NextResponse.json(
+        {
+          message: "Format email tidak valid",
+        },
+        { status: 400 }
+      );
+    }
+
     const passwordError = validatePassword(rawPassword);
 
     if (passwordError) {
@@ -73,10 +82,11 @@ export async function POST(request: Request) {
       );
     }
 
-    const existingUser = await prisma.user.findFirst({
+    const existingUser = await prisma.user.findUnique({
       where: {
         email,
       },
+      select: { id: true },
     });
 
     if (existingUser) {

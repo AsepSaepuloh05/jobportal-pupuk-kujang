@@ -173,7 +173,7 @@ return userId;
 // VALIDASI
 // ============================================================
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+.[^\s@]+$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const NIK_REGEX = /^\d{16}$/;
 
@@ -213,7 +213,7 @@ const nama =
 
 const email =
   typeof body.email === "string"
-    ? body.email.trim()
+    ? body.email.trim().toLowerCase()
     : "";
 
 const noTelepon =

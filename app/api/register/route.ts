@@ -81,6 +81,16 @@ export async function POST(request: Request) {
       );
     }
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Format email tidak valid",
+        },
+        { status: 400 }
+      );
+    }
+
     const passwordError = validatePassword(password);
 
     if (passwordError) {
@@ -94,13 +104,29 @@ export async function POST(request: Request) {
     }
 
     // ==========================================
-    // CEK NIK SUDAH TERDAFTAR
-    // EMAIL SENGAJA TIDAK DICEK
+    // CEK EMAIL & NIK SUDAH TERDAFTAR
     // ==========================================
 
-    const existingNik = await prisma.user.findUnique({
-      where: { nik },
-    });
+    const [existingEmail, existingNik] = await Promise.all([
+      prisma.user.findUnique({
+        where: { email },
+        select: { id: true },
+      }),
+      prisma.user.findUnique({
+        where: { nik },
+        select: { id: true },
+      }),
+    ]);
+
+    if (existingEmail) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Email sudah terdaftar",
+        },
+        { status: 409 }
+      );
+    }
 
     if (existingNik) {
       return NextResponse.json(
