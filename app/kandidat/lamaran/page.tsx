@@ -881,8 +881,8 @@ export default function LamaranPage() {
 
       {batalTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 backdrop-blur-sm">
-          <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-red-500">
+          <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-xl">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-500">
               <AlertTriangle size={22} />
             </div>
 

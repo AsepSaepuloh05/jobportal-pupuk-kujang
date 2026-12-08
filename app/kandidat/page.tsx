@@ -43,6 +43,30 @@ interface Lamaran {
   status: string;
   createdAt: string;
   lowongan?: Lowongan | null;
+  tahapanProgress?: {
+    tahapan: string;
+    urutan: number;
+    selesaiPada: string | null;
+  }[];
+}
+
+const TAHAPAN_LABEL: Record<string, string> = {
+  SCREENING: "Screening",
+  ASSESSMENT: "Assessment",
+  INTERVIEW: "Interview",
+  TECHNICAL_TEST: "Technical Test",
+  MCU: "MCU",
+  OFFERING: "Offering",
+};
+
+function getTahapBerjalanLabel(item?: Lamaran | null): string | null {
+  if (!item?.tahapanProgress || item.tahapanProgress.length === 0) {
+    return null;
+  }
+  const aktif = [...item.tahapanProgress]
+    .sort((a, b) => a.urutan - b.urutan)
+    .find((t) => t.selesaiPada === null);
+  return aktif ? TAHAPAN_LABEL[aktif.tahapan] || aktif.tahapan : null;
 }
 
 interface Dokumen {
@@ -606,13 +630,22 @@ export default function KandidatDashboardPage() {
       };
     }
 
-    if (status === "INTERVIEW") {
+    const tahapAktif = getTahapBerjalanLabel(currentLamaran);
+
+    if (tahapAktif) {
       return {
-        label: "Interview",
-        description: "Menunggu atau mengikuti tahap interview",
+        label: tahapAktif,
+        description: `Sedang dalam tahap ${tahapAktif}`,
         className:
-          "bg-amber-50 text-amber-700 ring-1 ring-amber-100",
-        icon: <CalendarDays size={15} />,
+          status === "INTERVIEW"
+            ? "bg-amber-50 text-amber-700 ring-1 ring-amber-100"
+            : "bg-blue-50 text-blue-700 ring-1 ring-blue-100",
+        icon:
+          status === "INTERVIEW" ? (
+            <CalendarDays size={15} />
+          ) : (
+            <Clock3 size={15} />
+          ),
       };
     }
 
@@ -718,8 +751,8 @@ export default function KandidatDashboardPage() {
   // STATUS BADGE
   // ============================================================
 
-  const getStatusBadge = (status: string) => {
-    const normalized = String(status).toUpperCase();
+  const getStatusBadge = (item: Lamaran) => {
+    const normalized = String(item.status).toUpperCase();
 
     if (normalized === "LOLOS") {
       return {
@@ -738,12 +771,21 @@ export default function KandidatDashboardPage() {
       };
     }
 
-    if (normalized === "INTERVIEW") {
+    const tahapAktif = getTahapBerjalanLabel(item);
+
+    if (tahapAktif) {
       return {
-        label: "Interview",
+        label: tahapAktif,
         className:
-          "bg-amber-50 text-amber-700 ring-1 ring-amber-100",
-        icon: <CalendarDays size={14} />,
+          normalized === "INTERVIEW"
+            ? "bg-amber-50 text-amber-700 ring-1 ring-amber-100"
+            : "bg-blue-50 text-blue-700 ring-1 ring-blue-100",
+        icon:
+          normalized === "INTERVIEW" ? (
+            <CalendarDays size={14} />
+          ) : (
+            <Clock3 size={14} />
+          ),
       };
     }
 
@@ -1071,7 +1113,7 @@ export default function KandidatDashboardPage() {
             <div className="divide-y divide-slate-100">
               {latestLamaran.length > 0 ? (
                 latestLamaran.map((item) => {
-                  const status = getStatusBadge(item.status);
+                  const status = getStatusBadge(item);
 
                   return (
                     <div
