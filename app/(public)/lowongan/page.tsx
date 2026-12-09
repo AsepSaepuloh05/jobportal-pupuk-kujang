@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AlertCircle } from "lucide-react";
 
@@ -33,7 +33,7 @@ interface Lowongan {
 const isPendidikanSmaSmk = (pendidikan?: string | null) =>
   !!pendidikan && /\b(sma|smk|smu|slta)\b/i.test(pendidikan);
 
-export default function LowonganPage() {
+function LowonganPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -1622,5 +1622,13 @@ function BriefcaseIcon() {
         strokeWidth="1.6"
       />
     </svg>
+  );
+}
+
+export default function LowonganPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen" />}>
+      <LowonganPageContent />
+    </Suspense>
   );
 }

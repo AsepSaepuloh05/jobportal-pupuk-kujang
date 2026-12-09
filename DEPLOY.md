@@ -77,7 +77,7 @@ Panduan ini disiapkan untuk deploy lewat **upload zip di File Manager** dan memb
 3. Install dependensi, generate Prisma Client, jalankan migrasi, lalu build produksi:
 
    ```bash
-   npm ci
+   npm ci --include=dev
    npx prisma generate
    npx prisma migrate deploy
    npm run build
@@ -116,7 +116,7 @@ Panduan ini disiapkan untuk deploy lewat **upload zip di File Manager** dan memb
 2. Upload dan extract menimpa folder aplikasi (**pastikan folder `uploads/` tidak terhapus**).
 3. Di Terminal cPanel (setelah `source ...activate` dan masuk folder aplikasi):
    ```bash
-   npm ci
+   npm ci --include=dev
    npx prisma generate
    npx prisma migrate deploy
    npm run build

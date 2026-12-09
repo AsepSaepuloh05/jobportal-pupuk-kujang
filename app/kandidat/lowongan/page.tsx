@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
 interface Lowongan {
@@ -32,7 +32,7 @@ interface Dokumen {
 
 type ViewMode = "card" | "list";
 
-export default function LowonganPage() {
+function LowonganPageContent() {
   const searchParams = useSearchParams();
 
   const [jobs, setJobs] = useState<Lowongan[]>([]);
@@ -1592,5 +1592,13 @@ function XIcon() {
         strokeLinecap="round"
       />
     </svg>
+  );
+}
+
+export default function LowonganPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen" />}>
+      <LowonganPageContent />
+    </Suspense>
   );
 }
