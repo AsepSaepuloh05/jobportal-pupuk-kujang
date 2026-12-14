@@ -323,7 +323,7 @@ function LowonganPageContent() {
   };
 
   return (
-    <main className="min-h-screen bg-[#f7faf8] text-[#234236]">
+    <div className="flex flex-1 flex-col bg-[#f7faf8] text-[#234236]">
 
       {/* =====================================================
           HEADER
@@ -435,7 +435,7 @@ function LowonganPageContent() {
           JOB LIST
       ===================================================== */}
 
-      <section className="mx-auto max-w-[1200px] px-5 py-10 sm:px-8">
+      <section className="mx-auto w-full max-w-[1200px] flex-1 px-5 py-10 sm:px-8">
 
         {/* HEADER LIST */}
 
@@ -850,7 +850,7 @@ function LowonganPageContent() {
           FOOTER
       ===================================================== */}
 
-      <footer className="border-t border-[#dceee5] bg-[#173c2d]">
+      <footer className="mt-auto border-t border-[#dceee5] bg-[#173c2d]">
 
         <div className="mx-auto flex max-w-[1200px] flex-col gap-2 px-5 py-7 text-xs text-[#c8ddd4] sm:flex-row sm:justify-between sm:px-8">
 
@@ -1207,7 +1207,7 @@ function LowonganPageContent() {
 
       )}
 
-    </main>
+    </div>
   );
 }
 

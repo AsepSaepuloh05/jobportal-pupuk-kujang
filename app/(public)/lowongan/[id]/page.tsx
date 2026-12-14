@@ -157,7 +157,7 @@ export default function DetailLowonganPage() {
   // =====================================================
 
   return (
-    <main className="min-h-screen bg-[#f7fbf8] text-[#234236]">
+    <div className="flex flex-1 flex-col bg-[#f7fbf8] text-[#234236]">
       {/* =====================================================
           HEADER
       ===================================================== */}
@@ -182,7 +182,7 @@ export default function DetailLowonganPage() {
           DETAIL CARD
       ===================================================== */}
 
-      <section className="px-5 py-12 sm:px-8 lg:py-16">
+      <section className="flex-1 px-5 py-12 sm:px-8 lg:py-16">
         <div className="mx-auto max-w-[900px]">
           <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_20px_45px_rgba(49,92,74,0.08)] sm:p-7">
             {/* =================================================
@@ -340,7 +340,7 @@ export default function DetailLowonganPage() {
           FOOTER
       ===================================================== */}
 
-      <footer className="border-t border-[#dceee5] bg-[#173c2d] text-[#c8ddd4]">
+      <footer className="mt-auto border-t border-[#dceee5] bg-[#173c2d] text-[#c8ddd4]">
         <div className="mx-auto flex max-w-[900px] flex-col justify-between gap-3 px-5 py-8 text-xs sm:flex-row sm:px-8">
           <div>© 2026 JobPortal. All rights reserved.</div>
 
@@ -398,7 +398,7 @@ export default function DetailLowonganPage() {
           </div>
         </div>
       )}
-    </main>
+    </div>
   );
 }
 

@@ -6,11 +6,11 @@ export default function PublicLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-[#f7faf8]">
+    <div className="flex min-h-screen flex-col bg-[#f7faf8]">
 
       <Navbar />
 
-      <main>
+      <main className="flex flex-1 flex-col">
         {children}
       </main>
 

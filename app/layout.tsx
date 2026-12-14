@@ -15,6 +15,10 @@ export const metadata: Metadata = {
     template: "%s · " + APP_NAME,
   },
   description: APP_DESKRIPSI,
+  icons: {
+    icon: "/Logo_kujang.jpg",
+    apple: "/Logo_kujang.jpg",
+  },
 };
 
 export default function RootLayout({
