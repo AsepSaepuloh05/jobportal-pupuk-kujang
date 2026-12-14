@@ -72,7 +72,7 @@ export default function LoginPage() {
               >
                 <div className="overflow-hidden rounded-2xl bg-white p-2 shadow-lg">
                   <img
-                    src="/Logo_kujang.jpg"
+                    src="/logo_kujang.png"
                     alt="Logo JobPortal"
                     className="h-16 w-16 object-cover"
                   />
@@ -104,7 +104,7 @@ export default function LoginPage() {
                   className="overflow-hidden rounded-2xl shadow-md transition duration-300 hover:scale-105"
                 >
                   <img
-                    src="/Logo_kujang.jpg"
+                    src="/logo_kujang.png"
                     alt="Logo JobPortal"
                     className="h-16 w-16 object-cover"
                   />

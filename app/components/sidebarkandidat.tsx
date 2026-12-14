@@ -233,7 +233,7 @@ export default function SidebarKandidat({
           {/* LOGO */}
           <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white ring-1 ring-slate-200">
             <img
-              src="/Logo_kujang.jpg"
+              src="/logo_kujang.png"
               alt="Logo Pupuk Kujang"
               className="h-full w-full object-cover"
             />

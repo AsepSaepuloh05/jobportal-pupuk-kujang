@@ -170,7 +170,7 @@ export default function ForgotPasswordPage() {
             className="overflow-hidden rounded-2xl shadow-md transition duration-300 hover:scale-105"
           >
             <img
-              src="/Logo_kujang.jpg"
+              src="/logo_kujang.png"
               alt="Logo JobPortal"
               className="h-16 w-16 object-cover"
             />

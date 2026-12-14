@@ -16,8 +16,8 @@ export const metadata: Metadata = {
   },
   description: APP_DESKRIPSI,
   icons: {
-    icon: "/Logo_kujang.jpg",
-    apple: "/Logo_kujang.jpg",
+    icon: "/logo_kujang.png",
+    apple: "/logo_kujang.png",
   },
 };
 

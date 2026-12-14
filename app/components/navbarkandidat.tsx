@@ -297,7 +297,7 @@ export default function NavbarKandidat() {
             <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl border border-[#e0eee7] bg-white shadow-sm transition duration-300 group-hover:scale-105">
 
               <img
-                src="/Logo_kujang.jpg"
+                src="/logo_kujang.png"
                 alt="Logo PT Pupuk Kujang"
                 className="h-full w-full object-contain"
               />
