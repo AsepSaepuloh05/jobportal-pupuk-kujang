@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
@@ -194,11 +195,6 @@ export default function HRLayout({
     return pathname.startsWith(path);
   };
 
-  const goTo = (path: string) => {
-    setMobileOpen(false);
-    router.push(path);
-  };
-
   // =====================================================
   // MENU
   // =====================================================
@@ -231,10 +227,10 @@ export default function HRLayout({
     const active = isActive(path);
 
     return (
-      <button
+      <Link
         key={path}
-        type="button"
-        onClick={() => goTo(path)}
+        href={path}
+        onClick={() => setMobileOpen(false)}
         title={collapsed ? label : undefined}
         className={
           "group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-[13.5px] font-medium transition-all duration-200 " +
@@ -265,7 +261,7 @@ export default function HRLayout({
             className={"text-emerald-500 " + sembunyiSaatKecil}
           />
         )}
-      </button>
+      </Link>
     );
   };
 
